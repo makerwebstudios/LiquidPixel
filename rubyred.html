@@ -100,11 +100,8 @@
         color: var(--cyan);
       }
     </style>
-
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
       <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://calendly.com https://*.calendly.com https://player.vimeo.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://calendly.com https://*.calendly.com; base-uri 'self'; form-action 'self' https://calendly.com; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://player.vimeo.com; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; base-uri 'self'; form-action 'self'; object-src 'none'" />
     <!-- Structured data added 2026-09-22 (OPS-LT06: every page carries schema).
        CollectionPage + ItemList generated FROM THIS PAGE'S OWN MARKUP, so it cannot
        drift from what is actually listed. NOT VideoObject: these are 360 walkthroughs
@@ -309,9 +306,7 @@
           <li><a href="index.html#pricing">Pricing</a></li>
           <li><a href="contact.html">Contact</a></li>
           <li>
-            <a href="#" class="btn btn-primary" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/rccepeda'}); return false;">
-              Book A Call
-            </a>
+            <a href="tel:+19568029541" class="btn btn-primary" data-lp-call>Call (956) 802-9541</a>
           </li>
         </ul>
       </div>
@@ -391,7 +386,7 @@
             </a>
 
             <!-- TODO: add remaining Ruby Red property tours as they go live -->
-            <a class="venue-tile venue-tile--unlinked" href="javascript:void(0);" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/rccepeda'}); return false;">
+            <a class="venue-tile venue-tile--unlinked" href="contact.html#get-started">
               <div class="venue-tile-logo"><img src="assets/logos/clients/rubyred.jpg" alt="Ruby Red Hospitality" /></div>
               <div class="venue-tile-label"><p class="venue-tile-name">More Properties</p><span class="venue-tile-meta">Tours Coming Soon</span></div>
             </a>
@@ -407,9 +402,7 @@
             <h2 class="section-title">Want to Preview a Tour?</h2>
             <p class="section-subtitle" style="margin: 0 auto 2rem;">We'd love to walk you through what's ready and what's coming next across the Ruby Red portfolio.</p>
             <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-              <a href="#" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/rccepeda'}); return false;" class="btn btn-primary lg">
-                Book a Free Strategy Call
-              </a>
+              <a href="tel:+19568029541" class="btn btn-primary lg" data-lp-call>Call (956) 802-9541</a>
               <a href="virtualtours.html" class="btn btn-secondary lg">See More Tours</a>
             </div>
           </div>
