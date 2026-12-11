@@ -1569,8 +1569,7 @@ body.page-contact main > section:first-child { padding-top: 9.5rem; }
 .nav-links a:not(.btn) { white-space: nowrap; }
 .nav-links a.btn { border: 1px solid transparent; line-height: 1.4; }
 .nav-links a.btn-nav-call { border-color: rgba(255, 255, 255, 0.3); }
-/* Tablet: the two buttons need the room — drop Work and Contact (the quote button covers Contact). */
+/* Tablet: tighter gap so the links and both buttons fit (Pricing link removed 2026-12-10). */
 @media (min-width: 768px) and (max-width: 899px) {
-  .nav-links > li:nth-child(3), .nav-links > li:nth-child(5) { display: none; }
   .nav-links { gap: 1rem; }
 }
