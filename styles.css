@@ -1475,3 +1475,62 @@ body.page-contact main > section:first-child { padding-top: 9.5rem; }
   .dbc-video { max-width: 320px; margin: 0 auto; }
   .dbc-copy .section-subtitle { margin-left: auto; margin-right: auto; }
 }
+
+/* ════════════════════════════════════════════════════════════════════════════
+   Conversion refresh (2026-12-10) — Guillermo: "All the site's purpose is to get
+   somebody to 1) fill out the form, or 2) call."
+   ════════════════════════════════════════════════════════════════════════════ */
+
+/* Navbar: ONE look from top to bottom. It used to start transparent over the dark
+   hero and flip to a white bar on scroll (subpages were white from the start),
+   which read as a jump. Now it is always the hero's own midnight glass; scrolling
+   only firms it up and tightens the height. Blur stays on ::before (see the note
+   above .navbar.scrolled: backdrop-filter on .navbar traps the mobile menu). */
+.navbar,
+.navbar.scrolled { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.06); box-shadow: none; }
+.navbar::before,
+.navbar.scrolled::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgba(12, 15, 26, 0.55);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  transition: background 0.3s var(--ease);
+}
+.navbar.scrolled::before { background: rgba(12, 15, 26, 0.88); }
+.navbar.scrolled { border-bottom-color: rgba(255, 255, 255, 0.08); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25); }
+.navbar .nav-links a:not(.btn),
+.navbar.scrolled .nav-links a:not(.btn) { color: #fff; }
+.navbar .nav-toggle span,
+.navbar.scrolled .nav-toggle span { background: #fff; }
+/* The 100px logo made a 117px bar. 72px reads just as well and gives the page back. */
+.navbar .nav-content > a img { height: 72px !important; width: auto; transition: height 0.3s var(--ease); }
+.navbar.scrolled .nav-content > a img { height: 58px !important; }
+@media (max-width: 767px) { .navbar .nav-content > a img, .navbar.scrolled .nav-content > a img { height: 56px !important; } }
+
+/* Industries: four cards fit on a desktop, so show all four instead of a clipped scroller. */
+@media (min-width: 1100px) {
+  .industries-scroll { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .industry-card { flex: none; }
+}
+
+/* Phones: the two goals always one thumb away. Hidden while the quote form itself is on
+   screen (so it never covers the submit button) and while the menu is open. */
+.lp-sticky { display: none; }
+@media (max-width: 767px) {
+  .lp-sticky {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(12, 15, 26, 0.92);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.25s var(--ease);
+  }
+  .lp-sticky.is-hidden { transform: translateY(110%); }
+  .lp-sticky a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+    border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; white-space: nowrap; }
+  .lp-sticky .lp-s-call { color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); }
+  .lp-sticky .lp-s-quote { color: #fff; background: var(--accent-gradient); }
+  .lp-sticky svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  body.has-lp-sticky { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .lp-sticky, .navbar .nav-content > a img { transition: none; } }
