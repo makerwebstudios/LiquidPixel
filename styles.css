@@ -1534,3 +1534,43 @@ body.page-contact main > section:first-child { padding-top: 9.5rem; }
   body.has-lp-sticky { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .lp-sticky, .navbar .nav-content > a img { transition: none; } }
+
+/* Navbar: Call + Get a Free Quote side by side (2026-12-10, like Global Fox). */
+.nav-links a.btn-nav-call { display: inline-flex; align-items: center; gap: 7px; color: #fff; background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.nav-links a.btn-nav-call:hover { border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); }
+.nav-links a.btn-nav-call svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-links a.btn { white-space: nowrap; }
+.btn-nav-call .nc-short { display: none; }
+@media (max-width: 1180px) and (min-width: 768px) {
+  .btn-nav-call .nc-num { display: none; }
+  .btn-nav-call .nc-short { display: inline; }
+  .nav-links { gap: 1.1rem; }
+}
+
+/* Quote form: a branded blue card with a soft shadow (2026-12-10). */
+.lp-form {
+  padding: 2.25rem 2.25rem 2rem;
+  border-radius: 20px;
+  background: linear-gradient(160deg, #0089cf 0%, #0077B6 55%, #005f92 100%);
+  box-shadow: 0 18px 45px rgba(0, 95, 146, 0.22), 0 3px 10px rgba(0, 0, 0, 0.06);
+  color: #fff;
+}
+.lp-form .lp-field label { color: #fff; }
+.lp-form .lp-req { color: #bfe9ff; }
+.lp-form input, .lp-form select, .lp-form textarea { background: #fff; border-color: transparent; }
+.lp-form input::placeholder, .lp-form textarea::placeholder { color: rgba(26, 26, 46, 0.45); }
+.lp-form input:focus, .lp-form select:focus, .lp-form textarea:focus { border-color: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45); }
+.lp-form:not(.is-sent) input:user-invalid, .lp-form:not(.is-sent) select:user-invalid { border-color: #ffd1d5; box-shadow: 0 0 0 3px rgba(255, 120, 130, 0.55); }
+.lp-form .lp-submit { background: #fff; color: #005f92; font-weight: 700; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15); }
+.lp-form .lp-submit:hover { background: #f0f9ff; color: #004a73; }
+.lp-form .lp-result.is-ok, .lp-form .lp-result.is-err { background: #fff; color: var(--text); }
+@media (max-width: 640px) { .lp-form { padding: 1.5rem 1.1rem 1.4rem; border-radius: 16px; } }
+.nav-links a:not(.btn) { white-space: nowrap; }
+.nav-links a.btn { border: 1px solid transparent; line-height: 1.4; }
+.nav-links a.btn-nav-call { border-color: rgba(255, 255, 255, 0.3); }
+/* Tablet: the two buttons need the room — drop Work and Contact (the quote button covers Contact). */
+@media (min-width: 768px) and (max-width: 899px) {
+  .nav-links > li:nth-child(3), .nav-links > li:nth-child(5) { display: none; }
+  .nav-links { gap: 1rem; }
+}
